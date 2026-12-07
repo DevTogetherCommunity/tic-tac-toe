@@ -24,6 +24,15 @@ a {
   height: 22rem;
 }
 
+.chunk {
+  width: 7rem;
+  height: 7rem;
+  border: 1px solid black;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 @media (min-width: 441px) {
   .container {
     background-color: red;
