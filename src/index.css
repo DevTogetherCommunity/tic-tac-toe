@@ -17,3 +17,17 @@ a {
   text-decoration: none;
   color: inherit;
 }
+
+.container {
+  outline: 1px solid red;
+  width: 22rem;
+  height: 22rem;
+}
+
+@media (min-width: 441px) {
+  .container {
+    background-color: red;
+    width: 35rem;
+    height: 35rem;
+  }
+}
