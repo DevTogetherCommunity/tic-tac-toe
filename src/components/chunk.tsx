@@ -4,6 +4,9 @@ import type { chunkProps } from "../types";
 const Chunk = ({ team, setTeam }: chunkProps) => {
   const [belong, setBelong] = useState<Number | null>(null);
   const click = () => {
+    if (belong) {
+      return;
+    }
     setBelong(team);
     team === 1 ? setTeam(2) : setTeam(1);
   };
