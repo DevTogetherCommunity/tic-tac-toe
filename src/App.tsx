@@ -2,12 +2,12 @@ import { useState } from "react";
 import Chunk from "./components/chunk";
 function App() {
   const [team, setTeam] = useState<1 | 2>(1);
-
+  const list = ["", "", "", "", "", "", "", "", ""];
   return (
     <div className="container">
-      <Chunk team={team} setTeam={setTeam} />
-      <Chunk team={team} setTeam={setTeam} />
-      <Chunk team={team} setTeam={setTeam} />
+      {list.map((_, i) => (
+        <Chunk team={team} setTeam={setTeam} key={i} />
+      ))}
     </div>
   );
 }
