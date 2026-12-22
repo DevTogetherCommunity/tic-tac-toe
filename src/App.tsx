@@ -1,5 +1,5 @@
 import { useState } from "react";
-import Chunk from "./components/chunk";
+import Chunk from "../components/chunk";
 import type { cell, player } from "./types";
 
 function App() {
