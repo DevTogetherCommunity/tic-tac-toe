@@ -1,6 +1,6 @@
 import LINES from "../lines";
-import type { cell } from "../src/types";
-import type { player } from "../src/types";
+import type { cell } from "../types";
+import type { player } from "../types";
 
 const getWiner = (board: cell[]): player | null => {
   for (const [a, b, c] of LINES) {

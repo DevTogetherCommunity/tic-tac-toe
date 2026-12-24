@@ -1,4 +1,4 @@
-import type { chunkProps } from "../src/types";
+import type { chunkProps } from "../types";
 
 const Chunk = ({ id, click, board }: chunkProps) => {
   const belong = board[id];
