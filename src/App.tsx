@@ -2,10 +2,16 @@ import { useState } from "react";
 import Chunk from "../components/chunk";
 import type { cell, player } from "./types";
 import getWiner from "../utils/get-win";
+import End from "../components/end";
 
 function App() {
   const [turn, setTurn] = useState<player>(1);
   const [board, setBoard] = useState<cell[]>(Array(9).fill(null));
+
+  const reset = () => {
+    setTurn(1);
+    setBoard(Array(9).fill(null));
+  };
 
   const click = (id: number) => {
     if (board[id] || getWiner(board)) return;
@@ -18,10 +24,13 @@ function App() {
   };
 
   return (
-    <div className="container">
-      {board.map((_, i) => (
-        <Chunk id={i} click={click} board={board} key={i} />
-      ))}
+    <div className="main">
+      {getWiner(board) && <End turn={turn} reset={reset} />}
+      <div className="container">
+        {board.map((_, i) => (
+          <Chunk id={i} click={click} board={board} key={i} />
+        ))}
+      </div>
     </div>
   );
 }
