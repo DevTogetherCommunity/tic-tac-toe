@@ -72,7 +72,7 @@ function App() {
         ))}
       </div>
       <p className={`turn ${turn === 1 ? "player1" : "player2"}`}>
-        turn: player {turn}
+        turn: player {turn === 1 ? "O" : "X"}
       </p>
     </div>
   );

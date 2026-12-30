@@ -12,7 +12,9 @@ const Chunk = ({ id, click, board, selected }: chunkProps) => {
       }}
       onClick={() => click(id)}
     >
-      {belong === 1 ? "1" : belong === 2 && "2"}
+      <span className="player-icon">
+        {belong === 1 ? "O" : belong === 2 && "X"}
+      </span>
     </div>
   );
 };

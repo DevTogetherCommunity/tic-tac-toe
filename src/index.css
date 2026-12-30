@@ -83,6 +83,11 @@ a {
   font-weight: bold;
 }
 
+.player-icon {
+  font-size: 2rem;
+  font-weight: bold;
+}
+
 .player1 {
   box-shadow: inset 0 0 50px blue;
   color: blue;
