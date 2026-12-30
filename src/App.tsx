@@ -10,28 +10,43 @@ function App() {
   const draw = board.every((item) => item !== null);
   const curr1 = useRef(0);
   const curr2 = useRef(0);
+  const [selectedId, setSelectedId] = useState<null | number>(null);
 
   const reset = () => {
     setTurn(1);
     setBoard(Array(9).fill(null));
+    curr1.current = 0;
+    curr2.current = 0;
   };
 
   const click = (id: number) => {
-    if (board[id] || getWiner(board) || draw) return;
+    if (getWiner(board) || draw) return;
+
+    if (board[id] !== null && board[id] !== turn) return;
+    else if (board[id] === turn) {
+      if (selectedId === id) setSelectedId(null);
+      else setSelectedId(() => id);
+      return;
+    }
 
     if (turn === 1) {
       if (curr1.current < 3) curr1.current = curr1.current + 1;
       else return;
     }
+
     if (turn === 2) {
       if (curr2.current < 3) curr2.current = curr2.current + 1;
       else return;
     }
 
     let newBoard = [...board];
-    newBoard[id] = turn;
-    setBoard(() => newBoard);
+    if (selectedId || selectedId == 0) {
+      newBoard[selectedId] = null;
+      newBoard[id] = turn;
+    } else newBoard[id] = turn;
 
+    setBoard(() => newBoard);
+    setSelectedId(null);
     turn === 1 ? setTurn(2) : setTurn(1);
   };
 
@@ -44,7 +59,13 @@ function App() {
       )}
       <div className="container">
         {board.map((_, i) => (
-          <Chunk id={i} click={click} board={board} key={i} />
+          <Chunk
+            id={i}
+            click={click}
+            board={board}
+            selected={selectedId === i}
+            key={i}
+          />
         ))}
       </div>
     </div>

@@ -1,6 +1,6 @@
 import type { chunkProps } from "../types";
 
-const Chunk = ({ id, click, board }: chunkProps) => {
+const Chunk = ({ id, click, board, selected }: chunkProps) => {
   const belong = board[id];
 
   return (
@@ -8,6 +8,7 @@ const Chunk = ({ id, click, board }: chunkProps) => {
       className="chunk"
       style={{
         backgroundColor: belong === 1 ? "blue" : belong === 2 ? "red" : "",
+        border: selected ? "8px solid purple" : "",
       }}
       onClick={() => click(id)}
     >

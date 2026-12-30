@@ -2,6 +2,7 @@ interface chunkProps {
   id: number;
   click: Function;
   board: cell[];
+  selected: boolean;
 }
 
 export type { chunkProps };
