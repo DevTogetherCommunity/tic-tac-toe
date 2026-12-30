@@ -29,25 +29,28 @@ function App() {
       return;
     }
 
-    if (turn === 1) {
-      if (curr1.current < 3) curr1.current = curr1.current + 1;
-      else return;
-    }
-
-    if (turn === 2) {
-      if (curr2.current < 3) curr2.current = curr2.current + 1;
-      else return;
-    }
-
     let newBoard = [...board];
     if (selectedId || selectedId == 0) {
       newBoard[selectedId] = null;
       newBoard[id] = turn;
-    } else newBoard[id] = turn;
+    } else {
+      if (turn === 1) {
+        if (curr1.current < 3) curr1.current = curr1.current + 1;
+        else return;
+      }
+
+      if (turn === 2) {
+        if (curr2.current < 3) curr2.current = curr2.current + 1;
+        else return;
+      }
+
+      newBoard[id] = turn;
+    }
 
     setBoard(() => newBoard);
     setSelectedId(null);
-    turn === 1 ? setTurn(2) : setTurn(1);
+    if (turn === 1) setTurn(2);
+    else setTurn(1);
   };
 
   return (
